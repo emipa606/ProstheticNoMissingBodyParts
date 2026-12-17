@@ -1,15 +1,13 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using HarmonyLib;
+﻿using HarmonyLib;
 using RimWorld;
 using Verse;
 
 namespace ProstheticNoMissingBodyParts;
 
-[Harmony]
 [HarmonyPatch(typeof(ApparelUtility), nameof(ApparelUtility.HasPartsToWear))]
 internal static class ApparelUtility_HasPartsToWear
 {
+    [HarmonyPriority(Priority.First)]
     public static void Postfix(ref bool __result, Pawn p, ThingDef apparel)
     {
         if (__result)
@@ -65,17 +63,17 @@ internal static class ApparelUtility_HasPartsToWear
                 break;
             }
 
-            if (BodyPartUtils.ExistsByGroupAndParent(body, ModDefOf.Leg, groupDef))
+            if (!BodyPartUtils.ExistsByGroupAndParent(body, ModDefOf.Leg, groupDef))
             {
-                isFeet = true;
-                break;
+                continue;
             }
 
-            continue;
+            isFeet = true;
+            break;
         }
 
         var hediffs = p.health.hediffSet.hediffs;
-        // check if apparel needed left/right hand, especially for jewelry mod, pawns try to wear bracer... on fingers... omg...
+        // check if apparel needed to be left/right hand, especially for jewelry mod, pawns try to wear bracer... on fingers... omg...
         if (isLeftHand || isRightHand)
         {
             var part = isLeftHand ? ModDefOf.LeftHand : ModDefOf.RightHand;
@@ -94,19 +92,19 @@ internal static class ApparelUtility_HasPartsToWear
                         __result = true;
                         return;
                     }
+
                     continue;
                 }
 
                 // true if hand replaced with whitelisted bionic part
-                if (ModDefOf.HandDefs.Contains(h.Part.def))
+                if (!ModDefOf.HandDefs.Contains(h.Part.def) || !ModDefOf.HandsAllowHediffDefs.Contains(h.def) ||
+                    !BodyPartUtils.ExistsDeep(h.Part, part))
                 {
-                    if (ModDefOf.HandsAllowHediffDefs.Contains(h.def) && BodyPartUtils.ExistsDeep(h.Part, part))
-                    {
-                        __result = true;
-                        return;
-                    }
                     continue;
                 }
+
+                __result = true;
+                return;
             }
 
             return;
@@ -130,19 +128,18 @@ internal static class ApparelUtility_HasPartsToWear
                         __result = true;
                         return;
                     }
+
                     continue;
                 }
 
                 // true if hand replaced with whitelisted bionic part
-                if (ModDefOf.HandDefs.Contains(h.Part.def))
+                if (!ModDefOf.HandDefs.Contains(h.Part.def) || !ModDefOf.HandsAllowHediffDefs.Contains(h.def))
                 {
-                    if (ModDefOf.HandsAllowHediffDefs.Contains(h.def))
-                    {
-                        __result = true;
-                        return;
-                    }
                     continue;
                 }
+
+                __result = true;
+                return;
             }
 
             return;
@@ -166,19 +163,18 @@ internal static class ApparelUtility_HasPartsToWear
                         __result = true;
                         return;
                     }
+
                     continue;
                 }
 
                 // true if hand replaced with whitelisted bionic part
-                if (ModDefOf.FootDefs.Contains(h.Part.def))
+                if (!ModDefOf.FootDefs.Contains(h.Part.def) || !ModDefOf.FeetAllowHediffDefs.Contains(h.def))
                 {
-                    if (ModDefOf.FeetAllowHediffDefs.Contains(h.def))
-                    {
-                        __result = true;
-                        return;
-                    }
                     continue;
                 }
+
+                __result = true;
+                return;
             }
 
             return;

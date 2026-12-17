@@ -1,5 +1,9 @@
 # Changelog for ProstheticNoMissingBodyParts
 
+1.7.1 - Postfix priority fix
+Better HasPartsToWear code, thanks Xon
+
+
 1.7.0 - Mod updated for 1.7 and passed autotests
 
 

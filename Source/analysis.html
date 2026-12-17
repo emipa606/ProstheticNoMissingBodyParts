@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Prosthetic No Missing Body Parts (Continued) analysis</title>
+</head>
+<body>
+<h1>Prosthetic No Missing Body Parts (Continued) analysis</h1>
+<h2 id="high-priority-recommendations">High-Priority Recommendations</h2>
+<h3 id="priority-1-fix-integrated-implants-not-registering-with-prosthetic-no-missing-body-parts-continued">Priority 1: Fix integrated implants not registering with Prosthetic No Missing Body Parts (Continued)</h3>
+<p><strong>Title:</strong> Integrated implants not registering with Prosthetic No Missing Body Parts (Continued)
+<strong>Implementation Idea:</strong> Investigate the interaction between integrated implants and the mod. Ensure that the mod correctly identifies and processes modular bionics. This might involve checking the mod's logic for identifying body parts and ensuring compatibility with integrated implants.
+<strong>Confidence:</strong> Medium
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/0mSbRfSO">Trello Card</a></p>
+<h3 id="priority-2-reduce-allocations-in-haspartstowear-hot-path">Priority 2: Reduce allocations in HasPartsToWear hot-path</h3>
+<p><strong>Title:</strong> Reduce allocations in HasPartsToWear hot-path
+<strong>Implementation Idea:</strong> Replace string comparisons with direct pointer comparisons in the <code>HasPartsToWear</code> method. Remove unnecessary hash-set usage, as direct pointer comparisons are faster for small lists. This should reduce memory allocations and improve performance.
+<strong>Confidence:</strong> High
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/f7srDa8z">Trello Card</a></p>
+<h3 id="priority-3-fix-haspartstowear-postfix-overrides-other-mods-cant-wear-decisions">Priority 3: Fix HasPartsToWear postfix overrides other mods' &quot;can't wear&quot; decisions</h3>
+<p><strong>Title:</strong> HasPartsToWear postfix overrides other mods' &quot;can't wear&quot; decisions
+<strong>Implementation Idea:</strong> Modify the <code>HasPartsToWear</code> postfix to only override the result if the missing body part is confirmed. Ensure that the mod does not interfere with other mods' logic that might have other reasons for preventing apparel wear.
+<strong>Confidence:</strong> Medium
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/EiKjxEeP">Trello Card</a></p>
+<h2 id="semantic-summary-suggestions-no-trello-cards">Semantic-summary suggestions (no Trello cards)</h2>
+<h3 id="suggestion-1-improve-logging-and-debugging-for-body-part-checks">Suggestion 1: Improve logging and debugging for body part checks</h3>
+<p><strong>Implementation Idea:</strong> Add detailed logging in methods like <code>ExistsByGroupAndParent</code> and <code>ExistsDeep</code> to help with debugging issues related to body part detection. This can provide insights into why certain body parts might not be recognized.
+<strong>Confidence:</strong> Medium
+<strong>Source:</strong> Semantic summary (no Trello card)</p>
+<h3 id="suggestion-2-optimize-body-part-existence-checks">Suggestion 2: Optimize body part existence checks</h3>
+<p><strong>Implementation Idea:</strong> Cache the results of body part existence checks to avoid redundant calculations. This can improve performance, especially in scenarios where multiple checks are performed frequently.
+<strong>Confidence:</strong> Medium
+<strong>Source:</strong> Semantic summary (no Trello card)</p>
+<h2 id="deferred-work">Deferred Work</h2>
+<h3 id="issue-further-optimize-body-part-utility-methods">Issue: Further optimize body part utility methods</h3>
+<p><strong>Title:</strong> Further optimize body part utility methods
+<strong>Implementation Idea:</strong> Review and optimize additional methods in <code>BodyPartUtils</code> to ensure they are efficient and effective. This might involve refining algorithms or reducing unnecessary calculations.
+<strong>Confidence:</strong> Low
+<strong>Source:</strong> Semantic summary (no Trello card)</p>
+<h3 id="issue-investigate-compatibility-with-future-rimworld-updates">Issue: Investigate compatibility with future RimWorld updates</h3>
+<p><strong>Title:</strong> Investigate compatibility with future RimWorld updates
+<strong>Implementation Idea:</strong> Prepare the mod for potential changes in future RimWorld updates by reviewing and updating the code accordingly. This might involve testing the mod with upcoming updates and making necessary adjustments.
+<strong>Confidence:</strong> Low
+<strong>Source:</strong> Semantic summary (no Trello card)</p>
+
+</body>
+</html>

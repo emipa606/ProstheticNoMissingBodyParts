@@ -1,49 +1,77 @@
-# Prosthetic No Missing Body Parts (Continued) - GitHub Copilot Instructions
+# GitHub Copilot Instructions for Prosthetic No Missing Body Parts (Continued) Mod
 
 ## Mod Overview and Purpose
-**Mod Name**: Prosthetic No Missing Body Parts (Continued)  
-**Author**: iamrespawn (Updated continuation by Mlie)  
-**PackageId**: `Mlie.ProstheticNoMissingBodyParts`
-
-The "Prosthetic No Missing Body Parts (Continued)" mod aims to enhance the gameplay experience in RimWorld by allowing pawns with bionic arms and legs to continue wearing gear for their feet and hands, unlike the base game behavior where installing bionic limbs removes the ability to equip such gear.
+The Prosthetic No Missing Body Parts (Continued) mod is an update to the iamrespawns mod. It aims to allow pawns with bionic arms and legs to continue wearing gear for their hands and feet. The mod patches the original RimWorld `ApparelUtility.HasPartsToWear` method to check for bionic parts when determining if a pawn has body parts to wear.
 
 ## Key Features and Systems
-- **Compatibility Enhancements**: Introduction of a Harmony postfix patch instead of a prefix to ensure compatibility with other mods.
-- **Mod Settings**: Added mod settings to control allowed bionic replacements for hands and feet.
-- **Broad Compatibility**: Works with several mod collections including vanilla, EPOE, VAE, Jewelry, AVP, but excludes mods that patch the same functionality.
-- **Support for Android Tiers**: Includes support for Android Tiers and Android Tiers Reforged.
-- **Realistic Modifications**: Limits certain prosthetic types from allowing gear usage based on logical reasoning (e.g., wooden hands cannot wear gloves).
+- **Bionic Compatibility**: The mod allows pawns with bionic arms and legs to wear any gear on their hands and feet.
+- **Settings Customization**: Users can customize which bionic parts are allowed to wear specific types of apparel (e.g., gloves, boots).
+- **Android Tiers Support**: The mod supports the Android Tiers and Android Tiers Reforged mods.
+- **Vanilla Compatibility**: Works with vanilla RimWorld and other popular mods like EPOE, VAE, Jewelry, and AVP (gauntlets).
+- **Harmony Patching**: Utilizes HarmonyLib to patch the `ApparelUtility.HasPartsToWear` method.
 
 ## Coding Patterns and Conventions
-- **Code Structure**: Organized into separate C# files for each major functionality within the mod.
-  - `ApparelUtility_HasPartsToWear.cs`: Implements the Harmony postfix patch.
-  - `BodyPartUtils.cs`: Contains utility functions to assist with body part checks.
-  - `HarmonyPatches.cs`: Initializes Harmony patches.
-  - `ProstheticNoMissingBodyPartsSettings.cs`: Manages mod settings data exposure.
-  - `ProstheticNoMissingBodyPartsMod.cs`: Handles settings window and mod initialization.
-- **Naming Conventions**: Follows C# naming conventions with clear, descriptive names for classes, methods, and variables.
+- **Mod Structure**: The mod follows a typical RimWorld mod structure, with separate C# and XML files.
+- **Harmony Patches**: The Harmony patches are implemented in the `HarmonyPatches.cs` file.
+- **Settings Management**: User settings are managed through the `ProstheticNoMissingBodyPartsSettings.cs` and `ProstheticNoMissingBodyPartsMod.cs` files.
+- **Utility Classes**: Helper methods and utility classes, such as `BodyPartUtils.cs`, are used to handle common operations.
 
 ## XML Integration
-- XML files are used to define mod metadata and dependencies:
-  - **About.xml**: Contains metadata about the mod.
-  - **Manifest.xml**: Lists dependencies, notably `brrainz.harmony`.
+The mod includes two XML files:
+
+1. **About.xml**: Contains metadata about the mod, including its dependencies and compatibility information.
+2. **Manifest.xml**: The standard RimWorld manifest file that describes the mod.
+
+### Example About.xml
+xml
+<About>
+  <name>Prosthetic No Missing Body Parts (Continued)</name>
+  <packageId>Mlie.ProstheticNoMissingBodyParts</packageId>
+  <version>1.0.0</version>
+  <author>iamrespawn</author>
+  <description>
+    Update of iamrespawns mod. Allows pawns with bionic arms and legs to continue wearing gear for feet and hands.
+  </description>
+  <dependencies>
+    <dependency>
+      <packageId>brrainz.harmony</packageId>
+    </dependency>
+  </dependencies>
+</About>
+
 
 ## Harmony Patching
-- **Postfix Patching**: Replaces destructive prefix patching with postfix patching on the `ApparelUtility.HasPartsToWear` method, ensuring results from original method execution are adjusted based on mod logic.
-- **Purpose of Postfix**: Checks if bionic limbs can fulfill the role of missing body parts for wearing gear, thus influencing gameplay in a positive manner post method execution.
+The mod uses HarmonyLib to patch the `ApparelUtility.HasPartsToWear` method. The patch logic is implemented in the `ApparelUtility_HasPartsToWear.cs` file. Its postfix runs first so other mods' postfixes can retain their apparel restrictions.
+
+### Example Postfix Patch
+csharp
+using HarmonyLib;
+using RimWorld;
+using Verse;
+
+namespace ProstheticNoMissingBodyParts
+{
+    [HarmonyPatch(typeof(ApparelUtility), "HasPartsToWear")]
+    public static class ApparelUtility_HasPartsToWear
+    {
+        public static void Postfix(ref bool __result, Pawn pawn, Apparel apparel, BodyPartGroupDef bodyPartGroup)
+        {
+            if (__result == false)
+            {
+                __result = BodyPartUtils.ExistsDeep(pawn, bodyPartGroup);
+            }
+        }
+    }
+}
+
 
 ## Suggestions for Copilot
-- **Refactoring Assistance**: Use Copilot to suggest refactoring of utility methods to increase code readability and efficiency.
-- **Extending Compatibility**: Suggest additional compatibility checks or fixes with any newly released or popular mods regarding prosthetic limbs.
-- **Testing Scenarios**: Generate comprehensive testing scenarios or automated tests for ensuring mod functionality under various game conditions.
-- **Documentation Enhancement**: Provide suggestions for enhancing in-code comments and documentation for better clarity and future maintenance.
+- **C# Code Completion**: Use Copilot to generate utility methods, settings management code, and Harmony patches.
+- **XML Template Generation**: Use Copilot to generate XML files like `About.xml` and `Manifest.xml`.
+- **Debugging Assistance**: Use Copilot to suggest debugging techniques and error handling code.
+- **Documentation**: Use Copilot to generate documentation for new methods and classes.
 
-## Additional Notes
-- **Important Load Order**: This mod should be loaded after all other mods that add bionic parts to ensure proper functionality.
-- **Reliability**: While tested with over 100 other mods, users are advised to check compatibility and errors specifically when integrating with Combat Extended (CE) mods.
-- **Community Support**: Users are encouraged to report any issues or provide fixes via the GitHub repository, and to seek help in dedicated Discord channels.
-
-This instruction file serves to guide developers and contributors in understanding the structure, purpose, and potential enhancements for the "Prosthetic No Missing Body Parts (Continued)" RimWorld mod.
+By following these guidelines, you can effectively use GitHub Copilot to assist in the development and maintenance of the Prosthetic No Missing Body Parts (Continued) mod.
 
 ## Project Solution Guidelines
 - Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
@@ -54,9 +82,19 @@ This instruction file serves to guide developers and contributors in understandi
 - For any new documentation, update this copilot-instructions.md file rather than creating separate documentation files.
 
 
+## Temporary files
+
+- Do not create temporary files, build output, test artifacts, or Copilot session
+  folders inside the mod root.
+- Store temporary artifacts under `%USERPROFILE%\CopilotTemp\[modname]`.
+- Direct build and test output there as well, without changing project settings.
+- Clean up task-specific temporary artifacts when finished.
+
 ## Hard rules (must follow)
 - Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.
 - Prefer minimal reads: read only the smallest code region needed (around the suspicious lines).
-- When mentioning SonarQube issues, automatically use the SonarQube MCP service to fetch and address issues instead of making inferred fixes without querying SonarQube first.
-- When mentioning the rimworld log, automatically use the Rimworld MCP service to fetch the log.
+- Use SonarQubeMCP to query SonarQube issues and quality gates for this project before addressing SonarQube findings.
+- Use RimworldMCP to inspect RimWorld logs, exceptions, loaded mods, and game definitions when relevant.
+- Use ModIssuesMCP's `get_mod_issues` tool to retrieve this mod's Trello issues when requested. Pass the absolute mod root containing `About\About.xml` as `mod_path`, not the `Source` folder; if unsure, ask the user. Check the freshness metadata; cached issues may not be current.
+- MCP tools may require enabling or approval in Visual Studio. Report unavailable tools or errors rather than guessing results.
 
